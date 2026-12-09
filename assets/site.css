@@ -1,0 +1,93 @@
+/* Styles for the landing page and 404 page only. */
+@font-face {
+  font-family: Quicksand;
+  src: url("quicksand.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --wall: #eedada; /* matches the background of logos/icon.png */
+  --table: #e8b383;
+  --ink: #472a00;
+  --bowl: #f9f6c0;
+  --gutter: clamp(1.5rem, 6vw, 5rem);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--wall);
+  color: var(--ink);
+  font: 500 1.125rem/1.55 Quicksand, sans-serif;
+}
+
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  column-gap: 3rem;
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 3rem var(--gutter) 0;
+}
+
+.intro { align-self: center; padding-bottom: 3rem; }
+
+h1 {
+  margin: 0 0 1.25rem;
+  max-width: 14ch;
+  font-size: clamp(2.25rem, 5.5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.intro p { margin: 0 0 2rem; max-width: 44ch; }
+
+.button {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bowl);
+  font-weight: 700;
+  text-decoration: none;
+}
+.button:hover { background: #643c00; }
+
+a { color: inherit; text-underline-offset: 0.2em; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* The icon has 7% empty space under the bowl; tuck it behind the table. */
+.bowl {
+  display: block;
+  width: clamp(240px, 32vw, 400px);
+  height: auto;
+  margin-bottom: calc(clamp(240px, 32vw, 400px) * -0.07);
+}
+
+footer {
+  position: relative;
+  background: var(--table);
+  border-top: 4px solid var(--ink);
+}
+footer p {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem var(--gutter);
+}
+
+@media (max-width: 46rem) {
+  main { grid-template-columns: minmax(0, 1fr); }
+  .intro { padding-bottom: 1rem; }
+  .bowl { justify-self: center; }
+}
